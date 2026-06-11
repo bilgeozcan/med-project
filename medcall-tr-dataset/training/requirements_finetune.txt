@@ -1,0 +1,16 @@
+# Fine-tuning dependencies — install on the training machine
+# Install with: pip install -r training/requirements_finetune.txt
+#
+# Minimum GPU: 8GB VRAM (RTX 3060 / A10 / T4)
+# For 4GB VRAM (RTX 3050 Ti): use --batch-size 8 --fp16
+
+sentence-transformers>=3.0.0
+transformers>=4.40.0
+torch>=2.2.0
+accelerate>=0.28.0
+datasets>=2.18.0
+peft>=0.10.0
+bitsandbytes>=0.43.0   # QLoRA quantisation — Linux only
+pandas>=2.0.0
+pyarrow>=14.0.0
+tqdm>=4.66.0

@@ -1,0 +1,64 @@
+[project]
+name = "medcall-dataset"
+version = "0.1.0"
+description = "Turkish Patient Complaint to Medical Terminology Dataset Pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=0.5,<0.6",
+    "datasets>=2.16",
+    "faiss-cpu>=1.8",
+    "fastapi>=0.111",
+    "httpx>=0.27",
+    "matplotlib>=3.8",
+    "nltk>=3.8",
+    "numpy>=1.26",
+    "openai>=1.30",
+    "pandas>=2.1",
+    "pydantic>=2.5",
+    "pydantic-settings>=2.2",
+    "pyarrow>=14.0",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.9",
+    "pyyaml>=6.0",
+    "rank-bm25>=0.2.2",
+    "rich>=13.7",
+    "scikit-learn>=1.4",
+    "sentence-transformers>=2.7",
+    "sse-starlette>=2.1",
+    "tenacity>=8.2",
+    "tiktoken>=0.6",
+    "tqdm>=4.66",
+    "typer>=0.9",
+    "ulid-py>=1.1",
+    "uvicorn[standard]>=0.29",
+]
+
+[project.optional-dependencies]
+vector = [
+    "qdrant-client>=1.9",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=4.1",
+    "responses>=0.25",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+medcall = "medcall_dataset.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/medcall_dataset"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--tb=short -v"

@@ -1,0 +1,48 @@
+version: "0.1.0"
+random_seed: 42
+
+sources:
+  primary:
+    # Replaced gated umutertugrul/turkish-medical-articles with public mirror.
+    # Schema: instruction (title/question), output (article body).
+    name: "zypchn/turkish-medical-articles-small"
+    weight: 1.0
+    limit: null
+    text_column: "output"
+    id_column: "instruction"
+  hospital_articles:
+    # Replaced gated umutertugrul/turkish-hospital-medical-articles with public
+    # Turkish medical Q&A alpaca dataset (instruction/output schema).
+    name: "matrixportalx/turkish_medical_alpaca"
+    weight: 0.6
+    limit: 5000
+    text_column: "output"
+    id_column: "instruction"
+  patient_qa:
+    name: "kayrab/patient-doctor-qa-tr-19583"
+    weight: 0.8
+    limit: null
+  clinical_ner:
+    # Replaced empty tugrulkaya/Turkish-clinicalNER with labelled complaints
+    # dataset (text, department, condition columns).
+    name: "cihatyldz/sifahane-turkish-medical-complaints"
+    weight: 0.4
+    limit: 2000
+    text_column: "text"
+
+chunking:
+  chunk_size: 400
+  chunk_overlap: 80
+  min_chunk_length: 100
+
+splits:
+  train: 0.80
+  validation: 0.10
+  test: 0.10
+
+quality:
+  min_evidence_length: 80
+  max_complaint_length: 250
+  min_confidence_threshold: 0.55
+  review_confidence_threshold: 0.70
+

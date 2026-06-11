@@ -1,0 +1,507 @@
+{
+  "app": {
+    "title": "MedCall-TR",
+    "description": "Türkçe hasta şikayetlerini tıbbi terminolojiye dönüştüren hibrit RAG-LLM sistemi",
+    "tagline": "Hasta Şikayetinden Tıbbi Terminolojiye"
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "chat": "Hasta Asistanı",
+    "dataset": "Veri Kümesi",
+    "evaluation": "Değerlendirme",
+    "embeddings": "Gömüler",
+    "admin": "Yönetim",
+    "group": {
+      "main": "Ana",
+      "data": "Veri",
+      "admin": "Yönetim"
+    }
+  },
+  "landing": {
+    "brand": "MedCall-TR",
+    "nav": {
+      "chat": "Sohbet",
+      "dataset": "Veri",
+      "evaluation": "Değerlendirme",
+      "repo": "GitHub"
+    },
+    "badge": {
+      "version": "v0.1 · araştırma sürümü"
+    },
+    "hero": {
+      "title": "Türkçe hasta şikayetlerini tıbbi terminolojiye eşleştirin.",
+      "subtitle": "Hibrit RAG-LLM mimarisi. 9 veri kümesi. 17 branş. Açık kaynak.",
+      "cta": {
+        "primary": "Sohbeti Dene",
+        "secondary": "Veri Kümesini Gör"
+      }
+    },
+    "stats": {
+      "datasets": "veri kümesi",
+      "rawRecords": "ham kayıt",
+      "chunks": "indekslenmiş parça",
+      "examples": "sentetik örnek",
+      "branches": "branş",
+      "serverDown": "Sunucu uyuyor olabilir."
+    },
+    "how": {
+      "title": "Nasıl Çalışır",
+      "step1": {
+        "title": "Topla",
+        "body": "9 Türkçe tıbbi kaynaktan hasta şikayetleri ve klinik metinler derlenir. Veriler ham metin olarak indekslenir ve kaynak bilgisiyle birlikte saklanır."
+      },
+      "step2": {
+        "title": "Eşleştir",
+        "body": "BM25 seyrek arama ve çok dilli yoğun vektör araması, RRF (k=60) ile birleştirilir. Yapılandırılmış canlı LLM sağlayıcısı, bulunan bağlamı sentezleyerek ICD-10 kodu ve tıbbi terim üretir."
+      },
+      "step3": {
+        "title": "Doğrula",
+        "body": "Üretilen örnekler otomatik doğrulamadan geçer: ICD-10 kod geçerliliği, güven eşiği kontrolü ve uzman gözden geçirme bayraklaması yapılır."
+      }
+    },
+    "abstract": {
+      "title": "Özet",
+      "body": "Türkçe hasta şikayetlerinin tıbbi terminolojiye eşleştirilmesi, dilin morfolojik zenginliği, Türkçe-İngilizce kod değiştirme (code-switching) ve etiketli veri yetersizliği nedeniyle önemli bir doğal dil işleme problemi oluşturmaktadır. Mevcut sistemler yalnızca standart İngilizce tıbbi dili desteklemekte; Türkçeye özgü ifade biçimlerini, yerel terimleri ve gayri resmi hasta dilini yeterince karşılayamamaktadır.\n\nBu çalışmada, dokuz Türkçe tıbbi kaynaktan (doktor siteleri, sağlık portalları ve klinik metin havuzları) derlenen verilerle oluşturulan MedCall-TR veri kümesi sunulmaktadır. Veri üretim hattı, yapılandırılmış canlı LLM sağlayıcısını hem yargıç hem de çıkarım modeli olarak kullanarak sentetik MedCallExample örnekleri oluşturmaktadır. Her örnek; şikayetin normalleştirilmiş biçimini, ICD-10 aday kodunu, tıbbi dalı (17 branş) ve tam kaynak proveniansını içermektedir. Hibrit geri çağırma sistemi, BM25 seyrek aramasını çok dilli dense embedding ile RRF (k=60) kullanarak birleştirmektedir.\n\nSistem, recall@k, MRR ve güven eşiği metrikleri üzerinden kapsamlı taban çizgisi değerlendirmesiyle sunulmaktadır. MedCall-TR'nin hem veri kümesi hem de çıkarım hattı tamamen açık kaynak olarak yayımlanmaktadır. Bu sistem klinik teşhis aracı değildir; araştırma amaçlı bir prototiptir."
+    },
+    "safety": {
+      "title": "Klinik Sorumluluk Reddi",
+      "body": "Bu sistem klinik teşhis aracı değildir. Üretilen çıktılar yalnızca araştırma amaçlıdır."
+    },
+    "footer": {
+      "citation": "Özcan, N. B. (2025). MedCall-TR: Türkçe Hasta Şikayetlerinin Hibrit RAG-LLM ile Tıbbi Terminolojiye Eşleştirilmesi. Bozok Üniversitesi.",
+      "repo": "GitHub",
+      "readme": "README",
+      "datacard": "Veri Kümesi Kartı",
+      "copyright": "© 2025 · Bozok Üniversitesi · Nur Bilge Özcan · Danışman: Dr. Gökalp Çınarer"
+    }
+  },
+  "chat": {
+    "page": {
+      "title": "Hasta Asistanı",
+      "subtitle": "Türkçe şikayetinizi yazın, sistem tıbbi terminolojiye eşleştirsin."
+    },
+    "form": {
+      "inputLabel": "Hasta Şikayeti",
+      "placeholder": "Örnek: başım zonkluyor ve mide bulantısı var",
+      "helper": "Cmd + Enter ile gönderin",
+      "submit": "Eşleştir",
+      "analyzing": "Analiz ediliyor...",
+      "clear": "Temizle",
+      "examples": {
+        "title": "Örnekler"
+      },
+      "validation": {
+        "tooShort": "Şikayet en az 4 karakter olmalıdır.",
+        "tooLong": "Şikayet en fazla 1000 karakter olabilir.",
+        "required": "Lütfen şikayetinizi yazın."
+      }
+    },
+    "confidence": {
+      "label": "Güven",
+      "high": "Yüksek",
+      "mid": "Orta",
+      "low": "Düşük"
+    },
+    "result": {
+      "term": "Eşleştirilen Tıbbi Terim",
+      "branch": "Branş",
+      "icd10": "ICD-10",
+      "icd10Valid": "Geçerli ICD-10 kodu",
+      "icd10Invalid": "Resmi ICD-10 listesinde bulunmadı.",
+      "symptoms": "Semptomlar",
+      "normalized": "Normalize Şikayet",
+      "reasoning": "Açıklama"
+    },
+    "evidence": {
+      "title": "Kaynaklar",
+      "showAll": "{count} kaynak daha göster",
+      "showLess": "Daha az göster",
+      "usedAsEvidence": "Kanıt olarak kullanıldı"
+    },
+    "empty": {
+      "title": "Bir şikayet yazın",
+      "body": "Türkçe hasta şikayetinizi yukarıya yazın veya aşağıdaki örneklerden birini seçin."
+    },
+    "error": {
+      "title": "Bir hata oluştu",
+      "generic": "Beklenmedik bir hata oluştu. Lütfen tekrar deneyin.",
+      "retry": "Tekrar Dene",
+      "pipelineUnavailable": {
+        "title": "Sistem hazır değil",
+        "body": "Sistem indeksleri henüz oluşturulmadı. Yönetim sayfasından 'İndeksle' işini başlatın.",
+        "cta": "Yönetim'e Git"
+      }
+    },
+    "history": {
+      "title": "Sorgu Geçmişi",
+      "empty": "Henüz sorgu yok.",
+      "open": "Geçmiş"
+    },
+    "mockMode": {},
+    "disclaimer": "Bu sistem klinik teşhis aracı değildir. Yalnızca araştırma amaçlıdır.",
+    "title": "Hasta Asistanı",
+    "subtitle": "Türkçe şikayeti girin, tıbbi terminolojiye dönüştürün"
+  },
+  "dataset": {
+    "title": "Veri Seti",
+    "subtitle": "MedCall-TR örneklerini inceleyin ve filtreleyin",
+    "page": {
+      "title": "Veri Kümesi",
+      "subtitle": "İndekslenmiş kanıtlardan (19k+ ham kaynaktan 20k+ parça) eşleştirilmiş sentetik şikayet örnekleri.",
+      "total": "{count} örnek"
+    },
+    "toolbar": {
+      "search": {
+        "placeholder": "Şikayet veya tıbbi terim ara..."
+      },
+      "filter": {
+        "branch": "Branş",
+        "source": "Kaynak",
+        "label": "Etiket",
+        "confidence": "Güven: {min} – {max}",
+        "needsReview": "İnceleme gerekli"
+      },
+      "filters": "Filtreler",
+      "clear": "Temizle",
+      "active": "Aktif:"
+    },
+    "table": {
+      "col": {
+        "index": "#",
+        "complaint": "Şikayet",
+        "term": "Terim",
+        "branch": "Branş",
+        "icd10": "ICD-10",
+        "confidence": "Güven",
+        "label": "Etiket",
+        "createdAt": "Tarih"
+      },
+      "empty": {
+        "title": "Sonuç bulunamadı",
+        "body": "Arama kriterlerinizle eşleşen örnek yok.",
+        "cta": "Filtreleri temizle"
+      },
+      "error": {
+        "title": "Veri yüklenemedi",
+        "body": "Bir hata oluştu. Lütfen tekrar deneyin.",
+        "cta": "Tekrar Dene"
+      }
+    },
+    "pagination": {
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "pageSize": "Sayfa boyutu",
+      "pageSizeLabel": "Sayfa başına kayıt seçin"
+    },
+    "drawer": {
+      "title": "Örnek Detayı",
+      "copied": "Kopyalandı!",
+      "fields": {
+        "sampleId": "Örnek No",
+        "createdAt": "Oluşturma Tarihi",
+        "split": "Bölüm",
+        "branch": "Branş",
+        "medicalTerm": "Tıbbi Terim",
+        "icd10": "ICD-10",
+        "snomed": "SNOMED",
+        "complaintTr": "Şikayet (TR)",
+        "normalizedComplaint": "Normalleştirilmiş",
+        "symptoms": "Semptomlar",
+        "confidence": "Güven",
+        "labelSource": "Etiket Kaynağı",
+        "generationMethod": "Üretim Yöntemi",
+        "sourceDataset": "Kaynak Veri Seti",
+        "sourceUrl": "Kaynak URL",
+        "sourceTitle": "Kaynak Başlığı",
+        "sourceChunkId": "Parça ID",
+        "evidenceText": "Kanıt Metni",
+        "needsReview": "İnceleme Gerekli",
+        "reviewReasons": "İnceleme Nedenleri",
+        "version": "Sürüm",
+        "none": "(yok)"
+      }
+    },
+    "labelSource": {
+      "synthetic": "Sentetik",
+      "weakLabel": "Zayıf Etiket",
+      "expertVerified": "Uzman Doğrulamalı",
+      "manual": "Manuel"
+    },
+    "confidence": {
+      "high": "Yüksek",
+      "mid": "Orta",
+      "low": "Düşük"
+    },
+    "searchPlaceholder": "Şikayet veya tıbbi terim ara...",
+    "filterBranch": "Branş",
+    "filterLabelSource": "Etiket Kaynağı",
+    "filterSplit": "Bölüm",
+    "noResults": "Sonuç bulunamadı",
+    "noResultsHelper": "Farklı arama kriterleri deneyin.",
+    "loading": "Yükleniyor..."
+  },
+  "evaluation": {
+    "title": "Değerlendirme",
+    "subtitle": "Sistem performans metrikleri ve karşılaştırma",
+    "noData": "Değerlendirme verisi bulunamadı",
+    "noDataHelper": "Değerlendirme işini başlatmak için Yönetim sayfasına gidin.",
+    "runEvaluation": "Değerlendirme Başlat",
+    "page": {
+      "title": "Değerlendirme",
+      "subtitle": "Test bölümünde {count} baseline karşılaştırması"
+    },
+    "meta": {
+      "lastEvaluated": "Son değerlendirme: {date}",
+      "split": "Bölüm",
+      "runAgain": "Yeniden Değerlendir"
+    },
+    "baseline": {
+      "best": "En İyi"
+    },
+    "tabs": {
+      "metrics": "Metrikler",
+      "branchDist": "Branş Dağılımı",
+      "confusion": "Karışıklık Matrisi",
+      "errors": "Hata Örnekleri"
+    },
+    "confusion": {
+      "controls": {
+        "baseline": "Baseline",
+        "normalize": "Satır normalleştir"
+      },
+      "tooltip": "Gerçek: {trueBranch} · Tahmin: {predBranch} · n = {n}",
+      "diagonalOnly": "Karışıklık matrisi şu an yalnızca doğru tahminleri içermektedir (çapraz). Hatalı tahmin verileri henüz oluşturulmamıştır.",
+      "empty": "Seçili baseline için matris verisi bulunamadı."
+    },
+    "errors": {
+      "col": {
+        "complaint": "Şikayet",
+        "trueBranch": "Gerçek Branş",
+        "predBranch": "Tahmin Edilen Branş",
+        "confidence": "Güven",
+        "action": "İşlem"
+      },
+      "viewDetails": "Detayları gör",
+      "noErrors": "Bu baseline için hata örneği bulunamadı.",
+      "noErrorsHelper": "Tüm örnekler doğru sınıflandırılmış olabilir."
+    },
+    "empty": {
+      "title": "Henüz değerlendirme çalıştırılmadı",
+      "body": "Yönetim sayfasından bir evaluate işi başlatın.",
+      "cta": "Değerlendirme Başlat"
+    },
+    "metric": {
+      "recall1": "Recall@1",
+      "recall5": "Recall@5",
+      "recall10": "Recall@10",
+      "mrr": "MRR",
+      "ndcg10": "nDCG@10"
+    },
+    "branchDist": {
+      "title": "Branş Dağılımı",
+      "xAxisLabel": "Örnek Sayısı",
+      "empty": "Henüz dağılım hesaplanmadı."
+    },
+    "metricsTable": {
+      "baseline": "Baseline",
+      "best": "En iyi değer"
+    },
+    "loading": "Yükleniyor...",
+    "error": {
+      "title": "Veri yüklenemedi",
+      "retry": "Tekrar Dene"
+    }
+  },
+  "admin": {
+    "page": {
+      "title": "Yönetim",
+      "subtitle": "Pipeline işlerini başlat ve takip et."
+    },
+    "health": {
+      "connected": "Sunucu: Bağlı",
+      "disconnected": "Sunucu erişilemiyor"
+    },
+    "launcher": {
+      "title": "İş Başlat",
+      "generate": {
+        "title": "Sentetik Üret",
+        "body": "Yeni Türkçe tıbbi şikayet örnekleri üret."
+      },
+      "validate": {
+        "title": "Doğrula",
+        "body": "Mevcut örnekleri ICD-10 kodları için doğrula."
+      },
+      "index": {
+        "title": "İndeksle",
+        "body": "BM25 ve yoğun vektör indekslerini oluştur (ChromaDB vektör veritabanında saklanır)."
+      },
+      "evaluate": {
+        "title": "Değerlendir",
+        "body": "Sistem metriklerini hesapla ve raporla."
+      }
+    },
+    "config": {
+      "submit": "Başlat",
+      "cancel": "İptal",
+      "queued": "İş kuyruğa alındı — #{jobId}",
+    "generate": {
+      "limit": "Örnek Sayısı",
+      "branches": "Branşlar (opsiyonel)"
+    },
+    "validate": {
+      "realProviderOnly": "Doğrulama, backend ortamında yapılandırılmış canlı sağlayıcıyı kullanır."
+    },
+      "index": {
+        "kind": "İndeks Türü",
+        "indexKind": {
+          "bm25": "BM25 (Seyrek)",
+          "dense": "Dense (Yoğun)",
+          "chroma": "Chroma",
+          "all": "Tümü"
+        }
+      },
+      "evaluate": {
+        "baselines": "Karşılaştırma Yöntemleri",
+        "split": "Veri Bölümü"
+      }
+    },
+    "list": {
+      "title": "Son İşler",
+      "refresh": "Yenile",
+      "empty": {
+        "title": "Henüz iş yok",
+        "body": "Yukarıdaki kartlardan bir iş başlatın."
+      },
+      "col": {
+        "id": "İş ID",
+        "kind": "Tür",
+        "status": "Durum",
+        "progress": "İlerleme",
+        "startedAt": "Başlangıç",
+        "duration": "Süre",
+        "actions": "İşlem"
+      }
+    },
+    "status": {
+      "queued": "Bekliyor",
+      "running": "Çalışıyor",
+      "succeeded": "Başarılı",
+      "failed": "Başarısız",
+      "canceled": "İptal Edildi"
+    },
+    "detail": {
+      "title": "İş Detayı",
+      "cancel": "İptal Et",
+      "downloadLogs": "Logları İndir",
+      "duration": "{mm}:{ss} süre",
+      "tabs": {
+        "params": "Parametreler",
+        "logs": "Loglar",
+        "artifacts": "Çıktılar"
+      }
+    },
+    "logs": {
+      "empty": "Henüz log yok — iş başladığında burada görünür.",
+      "atBottom": "Log akışı",
+      "newLines": "Yeni",
+      "completed": "── Süreç tamamlandı · exit {exit} ──"
+    },
+    "title": "Yönetim",
+    "subtitle": "Pipeline işlerini başlatın ve izleyin",
+    "generate": "Veri Üret",
+    "validate": "Doğrula",
+    "index": "İndeksle",
+    "evaluate": "Değerlendir",
+    "jobStatus": "İş Durumu",
+    "noJobs": "Henüz iş yok",
+    "noJobsHelper": "Yukarıdaki düğmelerden bir iş başlatın."
+  },
+  "header": {
+    "toggleSidebar": "Kenar çubuğunu aç/kapat",
+    "openCommand": "Komut paletini aç",
+    "command": {
+      "placeholder": "Ara veya komut girin...",
+      "newQuery": "Yeni sorgu"
+    },
+    "theme": {
+      "label": "Tema",
+      "light": "Açık",
+      "dark": "Koyu",
+      "system": "Sistem"
+    },
+    "language": {
+      "label": "Dil"
+    },
+    "userMenu": "Hesap"
+  },
+  "common": {
+    "brand": "MedCall-TR",
+    "skipToContent": "Ana içeriğe geç",
+    "loading": "Yükleniyor...",
+    "error": "Hata",
+    "retry": "Tekrar Dene",
+    "back": "Geri",
+    "backToHome": "Ana Sayfaya Dön",
+    "empty": "Veri bulunamadı",
+    "emptyHelper": "Gösterilecek öğe yok.",
+    "notFound": "Sayfa Bulunamadı",
+    "notFoundHelper": "Aradığınız sayfa mevcut değil veya taşınmış olabilir.",
+    "errorTitle": "Bir hata oluştu",
+    "errorHelper": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+  },
+  "embeddings": {
+    "page": {
+      "title": "Gömü Gezgini",
+      "subtitle": "İndekslenmiş parçaları inceleyin ve API'de aktif olan geri çağırma arka ucuyla arama yapın."
+    },
+    "stats": {
+      "totalChunks": "indekslenmiş parça",
+      "embeddingModel": "gömü modeli",
+      "vectorBackend": "vektör arka ucu",
+      "dense": "Yoğun"
+    },
+    "search": {
+      "title": "Arama",
+      "queryLabel": "Sorgu",
+      "placeholder": "Türkçe tıbbi bir sorgu girin…",
+      "topK": "En İyi K",
+      "submit": "Ara",
+      "searching": "Aranıyor…",
+      "resultCount": "{count} sonuç · mod: {mode}",
+      "noResults": "Sonuç bulunamadı.",
+      "showMore": "daha fazla göster",
+      "showLess": "daha az göster",
+      "error": {
+        "title": "Arama başarısız"
+      },
+      "mode": {
+        "hybrid": "Hibrit",
+        "dense": "Yoğun",
+        "sparse": "Seyrek"
+      }
+    },
+    "browse": {
+      "title": "Parçaları Gözat",
+      "sourceFilter": "Kaynak filtresi",
+      "allSources": "Tüm kaynaklar",
+      "showing": "{total} içinden {from}–{to}",
+      "prev": "Önceki",
+      "next": "Sonraki",
+      "error": {
+        "title": "Parçalar yüklenemedi"
+      }
+    },
+    "error": {
+      "notBuiltTitle": "İndeksler henüz oluşturulmadı",
+      "notBuilt": "İndeksler henüz oluşturulmadı. Veri hattını çalıştırın: python -m medcall_dataset build-index",
+      "statsTitle": "İstatistikler yüklenemedi"
+    }
+  },
+  "shell": {
+    "skipToContent": "Ana içeriğe geç",
+    "placeholder": {
+      "title": "Yapım Aşamasında",
+      "body": "Bu sayfa henüz tamamlanmadı."
+    }
+  }
+}

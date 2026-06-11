@@ -1,0 +1,507 @@
+{
+  "app": {
+    "title": "MedCall-TR",
+    "description": "Hybrid RAG-LLM system for mapping Turkish patient complaints to medical terminology",
+    "tagline": "From Patient Complaint to Medical Terminology"
+  },
+  "nav": {
+    "home": "Home",
+    "chat": "Patient Assistant",
+    "dataset": "Dataset",
+    "evaluation": "Evaluation",
+    "embeddings": "Embeddings",
+    "admin": "Admin",
+    "group": {
+      "main": "Main",
+      "data": "Data",
+      "admin": "Admin"
+    }
+  },
+  "landing": {
+    "brand": "MedCall-TR",
+    "nav": {
+      "chat": "Chat",
+      "dataset": "Dataset",
+      "evaluation": "Evaluation",
+      "repo": "GitHub"
+    },
+    "badge": {
+      "version": "v0.1 · research preview"
+    },
+    "hero": {
+      "title": "Map Turkish patient complaints to medical terminology.",
+      "subtitle": "Hybrid RAG-LLM architecture. 9 datasets. 17 branches. Open source.",
+      "cta": {
+        "primary": "Try the Chat",
+        "secondary": "Browse Dataset"
+      }
+    },
+    "stats": {
+      "datasets": "datasets",
+      "rawRecords": "raw records",
+      "chunks": "indexed chunks",
+      "examples": "synthetic examples",
+      "branches": "branches",
+      "serverDown": "Server may be sleeping."
+    },
+    "how": {
+      "title": "How It Works",
+      "step1": {
+        "title": "Collect",
+        "body": "Patient complaints and clinical texts are gathered from 9 Turkish medical sources. Data is indexed as raw text and stored with full source provenance."
+      },
+      "step2": {
+        "title": "Match",
+        "body": "BM25 sparse search and multilingual dense vector search are combined via RRF (k=60). The configured live LLM provider synthesizes the retrieved context to produce an ICD-10 code and medical term."
+      },
+      "step3": {
+        "title": "Validate",
+        "body": "Generated examples undergo automated validation: ICD-10 code validity checks, confidence threshold controls, and expert-review flagging."
+      }
+    },
+    "abstract": {
+      "title": "Abstract",
+      "body": "Mapping informal Turkish patient complaints to standardised medical terminology presents a significant natural language processing challenge due to the language's morphological richness, Turkish-English code-switching, and the scarcity of annotated corpora. Existing systems primarily support standard English medical language and fail to adequately handle Turkish-specific expressions, localised terminology, and informal patient language.\n\nThis work introduces MedCall-TR, a dataset constructed from nine Turkish medical sources (doctor websites, health portals, and clinical text repositories). The data generation pipeline uses the configured live LLM provider as both judge and inference model to produce synthetic MedCallExample instances. Each example includes the normalised form of the complaint, an ICD-10 candidate code, a medical branch (17 branches), and full source provenance. The hybrid retrieval system combines BM25 sparse search with multilingual dense embeddings via RRF (k=60).\n\nThe system is presented with a comprehensive baseline evaluation across recall@k, MRR, and confidence-threshold metrics. Both the MedCall-TR dataset and the inference pipeline are released as fully open-source artefacts. This system is a research prototype, not a clinical diagnostic tool."
+    },
+    "safety": {
+      "title": "Clinical Disclaimer",
+      "body": "This system is not a clinical diagnostic tool. All outputs are for research purposes only."
+    },
+    "footer": {
+      "citation": "Özcan, N. B. (2025). MedCall-TR: Mapping Turkish Patient Complaints to Medical Terminology via Hybrid RAG-LLM. Bozok University.",
+      "repo": "GitHub",
+      "readme": "README",
+      "datacard": "Dataset Card",
+      "copyright": "© 2025 · Bozok University · Nur Bilge Özcan · Advisor: Dr. Gökalp Çınarer"
+    }
+  },
+  "chat": {
+    "page": {
+      "title": "Patient Assistant",
+      "subtitle": "Enter a Turkish complaint to map it to medical terminology."
+    },
+    "form": {
+      "inputLabel": "Patient Complaint",
+      "placeholder": "Example: başım zonkluyor ve mide bulantısı var",
+      "helper": "Press Cmd + Enter to submit",
+      "submit": "Map",
+      "analyzing": "Analyzing...",
+      "clear": "Clear",
+      "examples": {
+        "title": "Examples"
+      },
+      "validation": {
+        "tooShort": "Complaint must be at least 4 characters.",
+        "tooLong": "Complaint must be at most 1000 characters.",
+        "required": "Please enter your complaint."
+      }
+    },
+    "confidence": {
+      "label": "Confidence",
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+    },
+    "result": {
+      "term": "Mapped Medical Term",
+      "branch": "Branch",
+      "icd10": "ICD-10",
+      "icd10Valid": "Valid ICD-10 code",
+      "icd10Invalid": "Not found in the official ICD-10 list.",
+      "symptoms": "Symptoms",
+      "normalized": "Normalized Complaint",
+      "reasoning": "Reasoning"
+    },
+    "evidence": {
+      "title": "Evidence",
+      "showAll": "Show {count} more",
+      "showLess": "Show less",
+      "usedAsEvidence": "Used as evidence"
+    },
+    "empty": {
+      "title": "Enter a complaint",
+      "body": "Type a Turkish patient complaint above, or choose one of the examples below."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "generic": "An unexpected error occurred. Please try again.",
+      "retry": "Retry",
+      "pipelineUnavailable": {
+        "title": "System not ready",
+        "body": "The system indexes have not been built yet. Go to Admin and start the 'Index' job.",
+        "cta": "Go to Admin"
+      }
+    },
+    "history": {
+      "title": "Query History",
+      "empty": "No queries yet.",
+      "open": "History"
+    },
+    "mockMode": {},
+    "disclaimer": "This system is not a clinical diagnostic tool. For research purposes only.",
+    "title": "Patient Assistant",
+    "subtitle": "Enter a Turkish complaint to map it to medical terminology"
+  },
+  "dataset": {
+    "title": "Dataset",
+    "subtitle": "Browse and filter MedCall-TR examples",
+    "page": {
+      "title": "Dataset",
+      "subtitle": "Synthetic complaint examples mapped from indexed evidence (20k+ chunks from 19k+ raw records).",
+      "total": "{count} examples"
+    },
+    "toolbar": {
+      "search": {
+        "placeholder": "Search complaints or medical terms..."
+      },
+      "filter": {
+        "branch": "Branch",
+        "source": "Source",
+        "label": "Label",
+        "confidence": "Confidence: {min} – {max}",
+        "needsReview": "Needs review"
+      },
+      "filters": "Filters",
+      "clear": "Clear",
+      "active": "Active:"
+    },
+    "table": {
+      "col": {
+        "index": "#",
+        "complaint": "Complaint",
+        "term": "Term",
+        "branch": "Branch",
+        "icd10": "ICD-10",
+        "confidence": "Confidence",
+        "label": "Label",
+        "createdAt": "Date"
+      },
+      "empty": {
+        "title": "No results found",
+        "body": "No examples match your search criteria.",
+        "cta": "Clear filters"
+      },
+      "error": {
+        "title": "Failed to load data",
+        "body": "An error occurred. Please try again.",
+        "cta": "Retry"
+      }
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "pageSize": "Page size",
+      "pageSizeLabel": "Select records per page"
+    },
+    "drawer": {
+      "title": "Example Detail",
+      "copied": "Copied!",
+      "fields": {
+        "sampleId": "Sample ID",
+        "createdAt": "Created At",
+        "split": "Split",
+        "branch": "Branch",
+        "medicalTerm": "Medical Term",
+        "icd10": "ICD-10",
+        "snomed": "SNOMED",
+        "complaintTr": "Complaint (TR)",
+        "normalizedComplaint": "Normalized",
+        "symptoms": "Symptoms",
+        "confidence": "Confidence",
+        "labelSource": "Label Source",
+        "generationMethod": "Generation Method",
+        "sourceDataset": "Source Dataset",
+        "sourceUrl": "Source URL",
+        "sourceTitle": "Source Title",
+        "sourceChunkId": "Chunk ID",
+        "evidenceText": "Evidence Text",
+        "needsReview": "Needs Review",
+        "reviewReasons": "Review Reasons",
+        "version": "Version",
+        "none": "(none)"
+      }
+    },
+    "labelSource": {
+      "synthetic": "Synthetic",
+      "weakLabel": "Weak Label",
+      "expertVerified": "Expert Verified",
+      "manual": "Manual"
+    },
+    "confidence": {
+      "high": "High",
+      "mid": "Medium",
+      "low": "Low"
+    },
+    "searchPlaceholder": "Search complaints or medical terms...",
+    "filterBranch": "Branch",
+    "filterLabelSource": "Label Source",
+    "filterSplit": "Split",
+    "noResults": "No results found",
+    "noResultsHelper": "Try different search criteria.",
+    "loading": "Loading..."
+  },
+  "evaluation": {
+    "title": "Evaluation",
+    "subtitle": "System performance metrics and comparison",
+    "noData": "No evaluation data found",
+    "noDataHelper": "Go to the Admin page to run an evaluation job.",
+    "runEvaluation": "Run Evaluation",
+    "page": {
+      "title": "Evaluation",
+      "subtitle": "{count} baseline comparison on the test split"
+    },
+    "meta": {
+      "lastEvaluated": "Last evaluated: {date}",
+      "split": "Split",
+      "runAgain": "Re-evaluate"
+    },
+    "baseline": {
+      "best": "Best"
+    },
+    "tabs": {
+      "metrics": "Metrics",
+      "branchDist": "Branch Distribution",
+      "confusion": "Confusion Matrix",
+      "errors": "Error Samples"
+    },
+    "confusion": {
+      "controls": {
+        "baseline": "Baseline",
+        "normalize": "Normalize rows"
+      },
+      "tooltip": "True: {trueBranch} · Predicted: {predBranch} · n = {n}",
+      "diagonalOnly": "The confusion matrix currently contains only correct predictions (diagonal). Per-example prediction data has not yet been produced.",
+      "empty": "No matrix data found for the selected baseline."
+    },
+    "errors": {
+      "col": {
+        "complaint": "Complaint",
+        "trueBranch": "True Branch",
+        "predBranch": "Predicted Branch",
+        "confidence": "Confidence",
+        "action": "Action"
+      },
+      "viewDetails": "View details",
+      "noErrors": "No error samples found for this baseline.",
+      "noErrorsHelper": "All examples may be correctly classified."
+    },
+    "empty": {
+      "title": "No evaluation has been run yet",
+      "body": "Start an evaluate job from the Admin page.",
+      "cta": "Run Evaluation"
+    },
+    "metric": {
+      "recall1": "Recall@1",
+      "recall5": "Recall@5",
+      "recall10": "Recall@10",
+      "mrr": "MRR",
+      "ndcg10": "nDCG@10"
+    },
+    "branchDist": {
+      "title": "Branch Distribution",
+      "xAxisLabel": "Example Count",
+      "empty": "Branch distribution has not been computed yet."
+    },
+    "metricsTable": {
+      "baseline": "Baseline",
+      "best": "Best value"
+    },
+    "loading": "Loading...",
+    "error": {
+      "title": "Failed to load data",
+      "retry": "Retry"
+    }
+  },
+  "admin": {
+    "page": {
+      "title": "Admin",
+      "subtitle": "Start and monitor pipeline jobs."
+    },
+    "health": {
+      "connected": "Server: Connected",
+      "disconnected": "Server unreachable"
+    },
+    "launcher": {
+      "title": "Start a Job",
+      "generate": {
+        "title": "Generate Synthetic",
+        "body": "Generate new Turkish medical complaint examples."
+      },
+      "validate": {
+        "title": "Validate",
+        "body": "Validate existing examples for ICD-10 codes."
+      },
+      "index": {
+        "title": "Index",
+        "body": "Build BM25 and dense vector indexes (stored in ChromaDB vector store)."
+      },
+      "evaluate": {
+        "title": "Evaluate",
+        "body": "Compute and report system metrics."
+      }
+    },
+    "config": {
+      "submit": "Start",
+      "cancel": "Cancel",
+      "queued": "Job queued — #{jobId}",
+    "generate": {
+      "limit": "Example Count",
+      "branches": "Branches (optional)"
+    },
+    "validate": {
+      "realProviderOnly": "Validation uses the configured live provider from the backend environment."
+    },
+      "index": {
+        "kind": "Index Type",
+        "indexKind": {
+          "bm25": "BM25 (Sparse)",
+          "dense": "Dense",
+          "chroma": "Chroma",
+          "all": "All"
+        }
+      },
+      "evaluate": {
+        "baselines": "Baseline Methods",
+        "split": "Data Split"
+      }
+    },
+    "list": {
+      "title": "Recent Jobs",
+      "refresh": "Refresh",
+      "empty": {
+        "title": "No jobs yet",
+        "body": "Start a job using the cards above."
+      },
+      "col": {
+        "id": "Job ID",
+        "kind": "Kind",
+        "status": "Status",
+        "progress": "Progress",
+        "startedAt": "Started At",
+        "duration": "Duration",
+        "actions": "Actions"
+      }
+    },
+    "status": {
+      "queued": "Queued",
+      "running": "Running",
+      "succeeded": "Succeeded",
+      "failed": "Failed",
+      "canceled": "Canceled"
+    },
+    "detail": {
+      "title": "Job Detail",
+      "cancel": "Cancel Job",
+      "downloadLogs": "Download Logs",
+      "duration": "{mm}:{ss} duration",
+      "tabs": {
+        "params": "Parameters",
+        "logs": "Logs",
+        "artifacts": "Artifacts"
+      }
+    },
+    "logs": {
+      "empty": "No logs yet — will appear when the job starts.",
+      "atBottom": "Log stream",
+      "newLines": "New",
+      "completed": "── Process completed · exit {exit} ──"
+    },
+    "title": "Admin",
+    "subtitle": "Trigger and monitor pipeline jobs",
+    "generate": "Generate Data",
+    "validate": "Validate",
+    "index": "Index",
+    "evaluate": "Evaluate",
+    "jobStatus": "Job Status",
+    "noJobs": "No jobs yet",
+    "noJobsHelper": "Start a job using the buttons above."
+  },
+  "header": {
+    "toggleSidebar": "Toggle sidebar",
+    "openCommand": "Open command palette",
+    "command": {
+      "placeholder": "Search or run a command...",
+      "newQuery": "New query"
+    },
+    "theme": {
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": {
+      "label": "Language"
+    },
+    "userMenu": "Account"
+  },
+  "common": {
+    "brand": "MedCall-TR",
+    "skipToContent": "Skip to main content",
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Retry",
+    "back": "Back",
+    "backToHome": "Back to Home",
+    "empty": "No data found",
+    "emptyHelper": "Nothing to display.",
+    "notFound": "Page Not Found",
+    "notFoundHelper": "The page you are looking for does not exist or has been moved.",
+    "errorTitle": "Something went wrong",
+    "errorHelper": "An unexpected error occurred. Please try again."
+  },
+  "embeddings": {
+    "page": {
+      "title": "Embeddings Explorer",
+      "subtitle": "Browse indexed chunks and search with the retrieval backend currently active in the API."
+    },
+    "stats": {
+      "totalChunks": "indexed chunks",
+      "embeddingModel": "embedding model",
+      "vectorBackend": "vector backend",
+      "dense": "Dense"
+    },
+    "search": {
+      "title": "Search",
+      "queryLabel": "Query",
+      "placeholder": "Enter a Turkish medical query…",
+      "topK": "Top K",
+      "submit": "Search",
+      "searching": "Searching…",
+      "resultCount": "{count} results · mode: {mode}",
+      "noResults": "No results found.",
+      "showMore": "show more",
+      "showLess": "show less",
+      "error": {
+        "title": "Search failed"
+      },
+      "mode": {
+        "hybrid": "Hybrid",
+        "dense": "Dense",
+        "sparse": "Sparse"
+      }
+    },
+    "browse": {
+      "title": "Browse Chunks",
+      "sourceFilter": "Source filter",
+      "allSources": "All sources",
+      "showing": "{from}–{to} of {total}",
+      "prev": "Previous",
+      "next": "Next",
+      "error": {
+        "title": "Failed to load chunks"
+      }
+    },
+    "error": {
+      "notBuiltTitle": "Indexes not built yet",
+      "notBuilt": "Indexes not built yet. Run the data pipeline: python -m medcall_dataset build-index",
+      "statsTitle": "Failed to load stats"
+    }
+  },
+  "shell": {
+    "skipToContent": "Skip to main content",
+    "placeholder": {
+      "title": "Under Construction",
+      "body": "This page has not been implemented yet."
+    }
+  }
+}

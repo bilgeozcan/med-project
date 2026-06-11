@@ -1,0 +1,14 @@
+model: "gemini-3.1-flash-lite-preview"
+max_tokens: 1200
+temperature: 0.4
+top_p: 0.95
+random_seed: 42
+complaints_per_chunk: 3
+batch_size: 10
+retry_attempts: 3
+retry_delay_seconds: 2
+
+judge:
+  model: "gemini-3.1-flash-lite-preview"
+  temperature: 0.0
+  confidence_threshold: 0.70

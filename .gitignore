@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+.Python
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Project — generated artifacts (preserve dirs via .gitkeep, ignore contents)
+medcall-tr-dataset/data/raw/*
+!medcall-tr-dataset/data/raw/.gitkeep
+medcall-tr-dataset/data/synthetic/*
+!medcall-tr-dataset/data/synthetic/.gitkeep
+medcall-tr-dataset/data/gold/*
+!medcall-tr-dataset/data/gold/.gitkeep
+medcall-tr-dataset/logs/*
+!medcall-tr-dataset/logs/.gitkeep
+
+# Large binary indexes — too big for GitHub (bm25.pkl 1.1GB, chroma 3.2GB)
+medcall-tr-dataset/data/indexes/
+medcall-tr-dataset/data/interim/
+
+# Runtime logs and temp files
+*.log
+*.log.err
+phase3_watcher.log
+rebuild_embed.log
+projectdetail.pdf
+
+# HuggingFace cache
+**/.hf_cache/
+
+# Notebook outputs
+*.ipynb_checkpoints/
+
+# Tooling
+.qodo/

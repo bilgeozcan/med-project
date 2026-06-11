@@ -1,0 +1,387 @@
+{
+  "R10.0": {
+    "name": "Acute abdomen",
+    "branch": "General Surgery",
+    "description": "Acute abdominal pain of unspecified nature"
+  },
+  "R10.1": {
+    "name": "Pain localized to upper abdomen",
+    "branch": "General Surgery",
+    "description": "Pain in epigastric region or upper quadrant"
+  },
+  "R10.2": {
+    "name": "Pain localized to left lower quadrant",
+    "branch": "General Surgery",
+    "description": "Lower left abdominal pain"
+  },
+  "R10.3": {
+    "name": "Pain localized to right lower quadrant",
+    "branch": "General Surgery",
+    "description": "Lower right abdominal pain"
+  },
+  "R10.4": {
+    "name": "Generalized abdominal pain",
+    "branch": "General Surgery",
+    "description": "Diffuse abdominal pain"
+  },
+  "R10.9": {
+    "name": "Unspecified abdominal pain",
+    "branch": "General Surgery",
+    "description": "Abdominal pain, unspecified location"
+  },
+  "G43.9": {
+    "name": "Migraine, unspecified",
+    "branch": "Neurology",
+    "description": "Migraine headache without specification of type"
+  },
+  "G43.0": {
+    "name": "Migraine without aura",
+    "branch": "Neurology",
+    "description": "Common migraine without visual disturbances"
+  },
+  "G43.1": {
+    "name": "Migraine with aura",
+    "branch": "Neurology",
+    "description": "Classic migraine with visual symptoms"
+  },
+  "R51.9": {
+    "name": "Headache, unspecified",
+    "branch": "Neurology",
+    "description": "Nonspecific headache"
+  },
+  "R51.0": {
+    "name": "Headache with orthostatic component",
+    "branch": "Neurology",
+    "description": "Positional headache"
+  },
+  "R51.1": {
+    "name": "Tension headache",
+    "branch": "Neurology",
+    "description": "Tension-type headache"
+  },
+  "G89.29": {
+    "name": "Other chronic pain",
+    "branch": "Neurology",
+    "description": "Chronic pain not elsewhere classified"
+  },
+  "R00.0": {
+    "name": "Tachycardia, unspecified",
+    "branch": "Cardiology",
+    "description": "Rapid heartbeat"
+  },
+  "R00.1": {
+    "name": "Bradycardia, unspecified",
+    "branch": "Cardiology",
+    "description": "Slow heartbeat"
+  },
+  "R00.2": {
+    "name": "Palpitations",
+    "branch": "Cardiology",
+    "description": "Awareness of heartbeat"
+  },
+  "I10": {
+    "name": "Essential (primary) hypertension",
+    "branch": "Cardiology",
+    "description": "High blood pressure"
+  },
+  "I20.0": {
+    "name": "Angina pectoris with documented spasm",
+    "branch": "Cardiology",
+    "description": "Vasospastic angina"
+  },
+  "I20.9": {
+    "name": "Angina pectoris, unspecified",
+    "branch": "Cardiology",
+    "description": "Chest pain due to insufficient blood flow to heart"
+  },
+  "I50.9": {
+    "name": "Heart failure, unspecified",
+    "branch": "Cardiology",
+    "description": "Cardiac failure"
+  },
+  "L20.9": {
+    "name": "Atopic dermatitis, unspecified",
+    "branch": "Dermatology",
+    "description": "Eczema"
+  },
+  "L20.0": {
+    "name": "Besnier prurigo (atopic dermatitis)",
+    "branch": "Dermatology",
+    "description": "Atopic eczema"
+  },
+  "L29.9": {
+    "name": "Pruritus, unspecified",
+    "branch": "Dermatology",
+    "description": "Itching"
+  },
+  "L29.0": {
+    "name": "Pruritus ani",
+    "branch": "Dermatology",
+    "description": "Itching of anal area"
+  },
+  "L50.9": {
+    "name": "Urticaria, unspecified",
+    "branch": "Dermatology",
+    "description": "Hives"
+  },
+  "L89.90": {
+    "name": "Pressure ulcer of unspecified site, unspecified stage",
+    "branch": "Dermatology",
+    "description": "Decubitus ulcer"
+  },
+  "J45.9": {
+    "name": "Asthma, unspecified",
+    "branch": "Pulmonology",
+    "description": "Obstructive airway disease"
+  },
+  "J45.0": {
+    "name": "Predominantly allergic asthma",
+    "branch": "Pulmonology",
+    "description": "Allergic asthma"
+  },
+  "J45.1": {
+    "name": "Nonallergic asthma",
+    "branch": "Pulmonology",
+    "description": "Non-atopic asthma"
+  },
+  "J06.9": {
+    "name": "Acute upper respiratory infection, unspecified",
+    "branch": "Pulmonology",
+    "description": "Common cold"
+  },
+  "J20.9": {
+    "name": "Acute bronchitis, unspecified",
+    "branch": "Pulmonology",
+    "description": "Inflammation of bronchi"
+  },
+  "J44.9": {
+    "name": "Chronic obstructive pulmonary disease, unspecified",
+    "branch": "Pulmonology",
+    "description": "COPD"
+  },
+  "K21.9": {
+    "name": "Gastro-esophageal reflux disease without esophagitis",
+    "branch": "Gastroenterology",
+    "description": "GERD, heartburn"
+  },
+  "K21.0": {
+    "name": "Gastro-esophageal reflux disease with esophagitis",
+    "branch": "Gastroenterology",
+    "description": "GERD with inflammation of esophagus"
+  },
+  "K30": {
+    "name": "Functional dyspepsia",
+    "branch": "Gastroenterology",
+    "description": "Indigestion"
+  },
+  "K59.1": {
+    "name": "Diarrhea",
+    "branch": "Gastroenterology",
+    "description": "Loose or liquid bowel movements"
+  },
+  "K59.2": {
+    "name": "Neurogenic bowel, not elsewhere classified",
+    "branch": "Gastroenterology",
+    "description": "Neurogenic bowel dysfunction"
+  },
+  "K59.9": {
+    "name": "Functional intestinal disorder, unspecified",
+    "branch": "Gastroenterology",
+    "description": "Unspecified bowel disorder"
+  },
+  "K80.9": {
+    "name": "Cholelithiasis without cholecystitis without obstruction",
+    "branch": "Gastroenterology",
+    "description": "Gallstones"
+  },
+  "M79.3": {
+    "name": "Panniculitis, unspecified",
+    "branch": "Orthopedics",
+    "description": "Myalgia, muscle pain"
+  },
+  "M79.1": {
+    "name": "Myalgia",
+    "branch": "Orthopedics",
+    "description": "Muscle pain"
+  },
+  "M79.9": {
+    "name": "Unspecified soft tissue disorder",
+    "branch": "Orthopedics",
+    "description": "Nonspecific musculoskeletal pain"
+  },
+  "M54.5": {
+    "name": "Low back pain",
+    "branch": "Orthopedics",
+    "description": "Lumbar pain, lumbago"
+  },
+  "M54.9": {
+    "name": "Dorsalgia, unspecified",
+    "branch": "Orthopedics",
+    "description": "Back pain, unspecified"
+  },
+  "M17.9": {
+    "name": "Unspecified osteoarthritis of knee",
+    "branch": "Orthopedics",
+    "description": "Knee osteoarthritis"
+  },
+  "E11.9": {
+    "name": "Type 2 diabetes mellitus without complications",
+    "branch": "Endocrinology",
+    "description": "Non-insulin dependent diabetes"
+  },
+  "E10.9": {
+    "name": "Type 1 diabetes mellitus without complications",
+    "branch": "Endocrinology",
+    "description": "Insulin dependent diabetes"
+  },
+  "E03.9": {
+    "name": "Hypothyroidism, unspecified",
+    "branch": "Endocrinology",
+    "description": "Underactive thyroid"
+  },
+  "E05.9": {
+    "name": "Thyrotoxicosis, unspecified",
+    "branch": "Endocrinology",
+    "description": "Overactive thyroid, hyperthyroidism"
+  },
+  "F32.9": {
+    "name": "Depressive episode, unspecified",
+    "branch": "Psychiatry",
+    "description": "Depression"
+  },
+  "F41.9": {
+    "name": "Anxiety disorder, unspecified",
+    "branch": "Psychiatry",
+    "description": "Anxiety"
+  },
+  "F32.0": {
+    "name": "Depressive episode, mild",
+    "branch": "Psychiatry",
+    "description": "Mild depression"
+  },
+  "F32.1": {
+    "name": "Depressive episode, moderate",
+    "branch": "Psychiatry",
+    "description": "Moderate depression"
+  },
+  "F41.1": {
+    "name": "Generalized anxiety disorder",
+    "branch": "Psychiatry",
+    "description": "Generalized anxiety"
+  },
+  "F48.9": {
+    "name": "Unspecified neurotic disorder",
+    "branch": "Psychiatry",
+    "description": "Stress-related disorder"
+  },
+  "N39.0": {
+    "name": "Urinary tract infection, site not specified",
+    "branch": "Urology",
+    "description": "UTI"
+  },
+  "N39.9": {
+    "name": "Disorder of urinary system, unspecified",
+    "branch": "Urology",
+    "description": "Urinary disorder"
+  },
+  "N40.9": {
+    "name": "Benign prostatic hyperplasia without lower urinary tract symptoms",
+    "branch": "Urology",
+    "description": "Enlarged prostate"
+  },
+  "N42.9": {
+    "name": "Disorder of prostate, unspecified",
+    "branch": "Urology",
+    "description": "Prostate disorder"
+  },
+  "Z23": {
+    "name": "Encounter for immunization",
+    "branch": "General Practice",
+    "description": "Vaccination appointment"
+  },
+  "Z12.9": {
+    "name": "Encounter for screening for malignant neoplasm, unspecified",
+    "branch": "General Practice",
+    "description": "Cancer screening"
+  },
+  "Z00.0": {
+    "name": "Encounter for general adult medical examination without abnormal findings",
+    "branch": "General Practice",
+    "description": "Routine checkup"
+  },
+  "Z01.0": {
+    "name": "Encounter for examination of eyes and vision",
+    "branch": "Ophthalmology",
+    "description": "Eye examination"
+  },
+  "H52.9": {
+    "name": "Refractive error, unspecified",
+    "branch": "Ophthalmology",
+    "description": "Vision disorder"
+  },
+  "H53.0": {
+    "name": "Amblyopia",
+    "branch": "Ophthalmology",
+    "description": "Lazy eye"
+  },
+  "B34.9": {
+    "name": "Viral infection, unspecified",
+    "branch": "Internal Medicine",
+    "description": "Viral illness"
+  },
+  "A09": {
+    "name": "Diarrhea and gastroenteritis of infectious origin",
+    "branch": "Internal Medicine",
+    "description": "Food poisoning, infectious diarrhea"
+  },
+  "J00": {
+    "name": "Acute nasopharyngitis",
+    "branch": "Internal Medicine",
+    "description": "Common cold"
+  },
+  "J01.9": {
+    "name": "Acute sinusitis, unspecified",
+    "branch": "Otolaryngology",
+    "description": "Sinus infection"
+  },
+  "H66.9": {
+    "name": "Otitis media, unspecified",
+    "branch": "Otolaryngology",
+    "description": "Ear infection"
+  },
+  "K02.9": {
+    "name": "Unspecified dental caries",
+    "branch": "Dentistry",
+    "description": "Tooth decay, cavity"
+  },
+  "K05.9": {
+    "name": "Unspecified gingivitis and periodontal disease",
+    "branch": "Dentistry",
+    "description": "Gum disease"
+  },
+  "R07.9": {
+    "name": "Chest pain, unspecified",
+    "branch": "Cardiology",
+    "description": "Thoracic pain"
+  },
+  "R06.9": {
+    "name": "Abnormality of breathing, unspecified",
+    "branch": "Pulmonology",
+    "description": "Dyspnea, shortness of breath"
+  },
+  "R05.9": {
+    "name": "Fever, unspecified",
+    "branch": "Internal Medicine",
+    "description": "High temperature"
+  },
+  "R06.0": {
+    "name": "Dyspnea",
+    "branch": "Pulmonology",
+    "description": "Shortness of breath"
+  },
+  "R06.1": {
+    "name": "Stridor",
+    "branch": "Pulmonology",
+    "description": "Abnormal breathing sound"
+  }
+}

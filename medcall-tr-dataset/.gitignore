@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+site/
+.coverage
+coverage.xml
+
+# Project data and runtime artifacts
+data/raw/
+data/synthetic/
+logs/
+.hf_cache/
+# Index and interim files are tracked via Git LFS (see root .gitattributes)
+# processed data (small parquet/jsonl) is committed so the app works from any checkout
+
+# Secrets and local environment files
+.env
+
+# Runtime logs and temp reports
+*.log
+IMPLEMENTATION_REPORT.txt
+
